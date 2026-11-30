@@ -33,7 +33,11 @@ NEXT_PUBLIC_SITE_URL=https://example.com npm run build
 
 ## Deploying
 
-`npm run build` writes a static site to `out/`. Upload that directory to any static host.
+The site is published at https://etcetera8.github.io/ by GitHub Pages. Every push to `main` runs `.github/workflows/deploy.yml`, which typechecks, runs the unit tests, builds, and publishes `out/`. It can also be run by hand from the repository's Actions tab. The browser tests are not part of it; run `npm run test:e2e` before pushing.
+
+The workflow takes `NEXT_PUBLIC_SITE_URL` from the address Pages reports for the repository, so nothing needs changing if a custom domain is added later. The repository is named `etcetera8.github.io` because that is what makes Pages serve it at the root; under any other name the address would be a sub-path and the build would stop.
+
+To host it somewhere else, `npm run build` writes a static site to `out/`. Upload that directory to any static host.
 
 - Serve it at a domain root (not under a sub-path such as `/portfolio/`).
 - Configure the host to serve `404.html` with a 404 status for unknown paths.
